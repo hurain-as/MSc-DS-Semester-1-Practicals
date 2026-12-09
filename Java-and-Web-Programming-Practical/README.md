@@ -1,36 +1,33 @@
-VIBE – Place and Food Discovery Website
+# VIBE
 
-VIBE is a website that helps users discover restaurants and places to visit based on their mood, budget, time of day, and interests.
+VIBE is a Flask based place and food discovery site. It serves the visitor pages, preference recommendations, searchable collections, saved places, and an analytics overview at `/admin`.
 
-Technologies Used
+## Run locally
 
-- Python
-- Flask
-- HTML
-- CSS
-- JavaScript
-- SQLite
+1. Install Python 3.10 or newer.
+2. From this project directory, install the dependency:
 
-Key Features
+   ```powershell
+   python -m pip install -r requirements.txt
+   ```
 
-- Restaurant and destination recommendations.
-- Preference-based suggestions using four user-selected preferences.
-- Local restaurant and Indian destination listings.
-- Restaurant information including location, cuisine, price and ratings.
-- Indian destination information including attractions, activities and travel budgets.
-- Records preference searches, submission times and match counts for activity overview.
-- Saves selected places in the visitor's browser session.
+3. Start the website:
 
-How It Works
+   ```powershell
+   .\start-vibe.bat
+   ```
 
-VIBE compares the user's four selected preferences against locally stored restaurant and destination listings to generate relevant recommendations.
+   Or run `python app.py` and open <http://127.0.0.1:8080/>. The activity overview is at <http://127.0.0.1:8080/admin>.
 
-SQLite maintains a record of preference searches and activity information, while saved places are maintained in the visitor's browser session.
+The main application code is in `app.py`. Keep the `css`, `js`, `images`, and `src/main/resources/datasets` folders alongside it; the application loads its styling, scripts, images, and listing data from those paths. `data/vibe_activity.sqlite3` is created automatically to store preference submissions locally.
 
-Project Category
+## GitHub and hosting
 
-Java and Web Programming Practical
+Commit the source files and datasets to GitHub. GitHub Pages only hosts static files and does not run the Flask backend, so use a Python capable host to run the complete app. Set `VIBE_SECRET_KEY` to a private random value in the host's environment before exposing the app publicly. The default key is for local development only.
 
-Project Purpose
+## Main visitor flows
 
-To help users discover suitable restaurants and travel destinations through personalised, preference-based recommendations.
+- `/`, `/curate`, `/savor`, `/escape`, and `/search` browse and search the datasets.
+- `/vibe` accepts preferences and redirects to personalized recommendations.
+- Place detail pages can save and remove places through `/shortlist`.
+- `/admin` summarizes dataset and submission activity and supports submission filters.

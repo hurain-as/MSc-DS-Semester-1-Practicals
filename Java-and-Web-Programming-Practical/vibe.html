@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+
+    <title>VIBE | Find Your Vibe</title>
+
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar" aria-label="Main navigation">
+        <a href="" class="logo">VIBE<span>.</span></a>
+
+        <div class="nav-links">
+            <a href="">Home</a>
+            <a href="curate">Curate</a>
+            <a href="savor">Savor</a>
+            <a href="escape">Escape</a>
+            <a href="search">Search</a>
+            <a href="shortlist">My List</a>
+            <a href="vibe" class="nav-button">Find Your VIBE</a>
+        </div>
+    </nav>
+</header>
+
+<section class="intro">
+
+    <p class="eyebrow">YOUR VIBE</p>
+
+    <h2>What are you feeling today?</h2>
+
+    <form id="vibeForm" action="vibe" method="post">
+
+        <label for="mood">Choose your mood</label>
+
+        <select id="mood" name="mood" required>
+            <option value="">Select a mood</option>
+            <option value="Peaceful">Peaceful</option>
+            <option value="Energetic">Energetic</option>
+            <option value="Creative">Creative</option>
+            <option value="Foodie">Foodie</option>
+            <option value="Chill">Chill</option>
+            <option value="Explore">Explore</option>
+            <option value="Romantic">Romantic</option>
+            <option value="Adventure">Adventure</option>
+        </select>
+
+        <label for="budget">Your budget</label>
+
+        <select id="budget" name="budget" required>
+            <option value="">Select your budget</option>
+            <option value="Free">Free</option>
+            <option value="Under INR 300">Under INR 300</option>
+            <option value="INR 300-INR 700">INR 300-INR 700</option>
+            <option value="INR 700+">INR 700+</option>
+        </select>
+
+        <label for="time">When do you want to go?</label>
+
+        <select id="time" name="time" required>
+            <option value="">Select a time</option>
+            <option value="Morning">Morning</option>
+            <option value="Afternoon">Afternoon</option>
+            <option value="Evening">Evening</option>
+            <option value="Night">Night</option>
+        </select>
+
+        <label for="interest">What interests you?</label>
+
+        <select id="interest" name="interest" required>
+            <option value="">Select an interest</option>
+            <option value="Nature">Nature</option>
+            <option value="Food">Food</option>
+            <option value="Art">Art</option>
+            <option value="Adventure">Adventure</option>
+            <option value="Culture">Culture</option>
+            <option value="Entertainment">Entertainment</option>
+        </select>
+
+        <button type="submit" class="primary-button">
+            Find My Vibe →
+        </button>
+
+        <p id="message" class="form-message" aria-live="polite"></p>
+
+    </form>
+
+</section>
+
+<script src="js/script.js" defer></script>
+
+</body>
+</html>
